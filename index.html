@@ -64,6 +64,11 @@
       padding: 0;
     }
 
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+    }
+
     body {
       font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: var(--bg-cream);
@@ -268,7 +273,7 @@
       border: none;
       border-radius: 0;
       box-shadow: none;
-      filter: drop-shadow(0 18px 28px rgba(51, 32, 17, 0.16));
+      filter: none;
     }
 
     /* Section Shared */
@@ -327,7 +332,7 @@
     }
 
     .feature-card h3 {
-      font-size: 1.2rem;
+      font-size: 1.12rem;
       font-weight: 800;
       margin-bottom: 8px;
     }
@@ -366,6 +371,18 @@
       gap: 12px;
     }
 
+    .uv-header-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 18px 4px;
+      font-size: 0.78rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--espresso-muted);
+    }
+
     .uv-row {
       display: flex;
       align-items: center;
@@ -374,6 +391,12 @@
       background: var(--bg-cream);
       border-radius: 14px;
       gap: 12px;
+      transition: transform 0.15s ease, background-color 0.15s ease;
+    }
+
+    .uv-row:hover {
+      transform: translateX(4px);
+      background-color: #F4EAD9;
     }
 
     .uv-left {
@@ -406,28 +429,59 @@
       font-size: 0.95rem;
     }
 
-    /* FAQ Section for Long-Tail Google Searches */
+    /* FAQ Accordion Section for Long-Tail Google Searches */
     .faq-grid {
       max-width: 820px;
       margin: 0 auto;
       display: grid;
-      gap: 16px;
+      gap: 14px;
     }
 
-    .faq-item {
+    details.faq-item {
       background: var(--card-white);
       border: 1px solid var(--border-soft);
       border-radius: var(--radius-md);
-      padding: 22px 26px;
+      padding: 20px 26px;
+      transition: box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
-    .faq-item h3 {
+    details.faq-item[open] {
+      border-color: rgba(245, 106, 0, 0.35);
+      box-shadow: 0 8px 24px rgba(51, 32, 17, 0.05);
+    }
+
+    details.faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
       font-size: 1.08rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      user-select: none;
     }
 
-    .faq-item p {
+    details.faq-item summary::-webkit-details-marker {
+      display: none;
+    }
+
+    details.faq-item summary::after {
+      content: '+';
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--orange-primary);
+      line-height: 1;
+      transition: transform 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    details.faq-item[open] summary::after {
+      content: '−';
+    }
+
+    details.faq-item p {
+      margin-top: 12px;
       font-size: 0.96rem;
       color: var(--espresso-muted);
     }
@@ -581,7 +635,7 @@
 
         <div class="feature-card">
           <img src="assets/screenshot_04_guide.png" alt="Built-in WHO UV Index sun safety guide" />
-          <h3>Privacy-First & Zero Sign-Ups</h3>
+          <h3>Zero Sign-Ups & Offline Ready</h3>
           <p>No accounts, no cloud tracking, and daily forecasts cache locally so your reminders keep working even without internet.</p>
         </div>
       </div>
@@ -602,6 +656,10 @@
         </p>
 
         <div class="uv-table">
+          <div class="uv-header-row">
+            <span>UV Index &amp; Level</span>
+            <span>Recommended SPF Interval</span>
+          </div>
           <div class="uv-row">
             <div class="uv-left"><span class="uv-pill uv-low">0–2</span> Low UV</div>
             <div class="uv-time">Reapply every 120 mins</div>
@@ -635,18 +693,18 @@
       </div>
 
       <div class="faq-grid">
-        <div class="faq-item">
-          <h3>Does SunScream send annoying alerts at night?</h3>
+        <details class="faq-item" open>
+          <summary>Does SunScream send annoying alerts at night?</summary>
           <p>No. SunScream checks your local sunset time and automatically stops tracking once the sun goes down—so you never get unnecessary evening notifications.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Can I use SunScream when swimming or sweating heavily?</h3>
+        </details>
+        <details class="faq-item">
+          <summary>Can I use SunScream when swimming or sweating heavily?</summary>
           <p>Yes! While Smart Reminders adjust automatically based on local UV levels, you can tap a Custom Interval Override (30, 45, 60, 90, or 120 minutes) anytime you are swimming, exercising outdoors, or working indoors.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Does SunScream work without an internet connection?</h3>
+        </details>
+        <details class="faq-item">
+          <summary>Does SunScream work without an internet connection?</summary>
           <p>Yes. Daily hourly UV forecasts cache locally on your device in the morning, so your countdown timer and notifications continue running smoothly even if you lose signal.</p>
-        </div>
+        </details>
       </div>
     </div>
   </section>
@@ -674,8 +732,8 @@
       <div>© 2026 SunScream. Informational reminder tool — does not replace medical advice or sunscreen label instructions.</div>
       <div class="footer-links">
         <!-- Update these two links to match the exact URLs on your .com domain -->
-        <a href="https://YOUR_DOMAIN.COM/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
-        <a href="https://YOUR_DOMAIN.COM/terms" target="_blank" rel="noopener">Terms of Use</a>
+        <a href="https://iammalynda.com/privacy/#sunscream" target="_blank" rel="noopener">Privacy Policy</a>
+        <a href="https://iammalynda.com/terms/#sunscream" target="_blank" rel="noopener">Terms of Use</a>
         <a href="mailto:malynda.dev@gmail.com">Contact</a>
       </div>
     </div>
